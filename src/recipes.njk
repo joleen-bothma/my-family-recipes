@@ -1,0 +1,24 @@
+---
+title: Recipes
+layout: layouts/base.njk
+---
+
+<section class="recipes-hero">
+    <div class="container">
+        <h1> Recipe List </h1>
+        <p class="hero-tagline"> List of Family Recipes </p>
+    </div>
+</section>
+
+<section class="recipe-list">
+    <div class="container">
+        <div class="recipes-grid">
+            {% for recipe in collections.recipe | reverse %}
+                <article class="recipe-card">
+                    <h2>{{ recipe.data.title }}</h2>
+                    <a href="{{ recipe.url }}" class="read-more">Read more →</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
