@@ -3,5 +3,37 @@ layout: layouts/base.njk
 ---
 
 <article class="recipe">
-    {{ content | safe }}
+    <header class="recipe-header">
+        <div class="container-narrow">
+            <h1>{{ title }}</h1>
+
+            <div class="recipe-meta">
+                <time datetime="{{ date | dateIso }}">{{ date }}</time>
+                {% if author %}
+                    <span class="recipe-author">By {{ author }}</span>
+                {% endif %}
+                {% if tags %}
+                    <div class="recipe-tags">
+                        {% for tag in tags %}
+                            {% if tag != "recipe" %}
+                                {{ tag }}
+                            {% endif %}
+                         {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <div class="recipe-content">
+        <div class="container-narrow">
+            {{ content | safe }}
+        </div>
+    </div>
+
+    <footer class="recipe-footer">
+        <div class="container-narrow">
+            <a href="/recipes/" class="back-link">← Back to Recipes</a>
+        </div>
+    </footer>
 </article>
